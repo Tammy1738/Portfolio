@@ -1,0 +1,55 @@
+<h1 id="the-story">The story</h1>
+<p>It is a busy afternoon and another invoice lands. It is a PDF, laid
+out differently from the last one. Someone stops what they are doing,
+opens it, copies the client’s name, the amount and the due date into a
+spreadsheet, then writes to the billing team. Then another arrives.</p>
+<p>None of these steps is hard. That is the problem: skilled people
+spend their time copying, a tired eye can swap a digit, and a busy day
+can leave an invoice unrecorded while its due date gets closer.</p>
+<p><strong>The idea:</strong> let the invoice do its own paperwork.</p>
+<h1 id="the-solution">The solution</h1>
+<p>Now the only job is to drop the PDF into a Google Drive folder. The
+workflow notices it, reads it, finds eight key details even when layouts
+differ, adds them to a shared register and tells the billing team.</p>
+<p><img loading="lazy" src="img/invoice-automation/media/image1.webp"
+style="width:6.5in;height:1.98472in" /></p>
+<h1 id="the-idea-on-paper">The idea on paper</h1>
+<p>Before building, I sketched the journey and asked three questions:
+what do the invoices look like, where should the information go, and how
+often do they arrive?</p>
+<p><img loading="lazy" src="img/invoice-automation/media/image2.webp"
+style="width:5.83333in;height:1.37018in" alt="Planning wireframe" /></p>
+<p>Planning wireframe</p>
+<h1 id="follow-one-invoice">Follow one invoice</h1>
+<p><strong>It arrives.</strong> A PDF is saved to the folder.</p>
+<p><img loading="lazy" src="img/invoice-automation/media/image3.webp"
+style="width:5.83333in;height:1.16667in"
+alt="Invoices waiting in Google Drive" /></p>
+<p>Invoices waiting in Google Drive</p>
+<p><strong>It is read and recorded.</strong> The details appear as a new
+row, with no typing.</p>
+<p><img loading="lazy" src="img/invoice-automation/media/image4.webp"
+style="width:5.83333in;height:1.04167in"
+alt="The invoice register" /></p>
+<p>The invoice register</p>
+<p><strong>The team hears about it.</strong> A short, clear summary
+arrives by email.</p>
+<p><img loading="lazy" src="img/invoice-automation/media/image5.webp"
+style="width:5.5in;height:2.60309in"
+alt="The billing update (private details blurred)" /></p>
+<p>The billing update (private details blurred)</p>
+<h1 id="the-apis-behind-the-scenes">The APIs behind the scenes</h1>
+<p>Google Drive supplies the file, Google Gemini reads it and writes the
+message, Google Sheets stores the record and Gmail delivers the
+news.</p>
+<h1 id="the-value">The value</h1>
+<p>For the billing team, less copying and one place to look. For the
+business, invoices and due dates become visible soon after they arrive.
+For the person who used to do the typing, more time for work that needs
+judgement, such as querying a wrong amount or following up a late
+payment. Time saved has not yet been measured.</p>
+<h1 id="what-it-needs-before-real-use">What it needs before real
+use</h1>
+<p>AI can misread, so a person should check amounts and dates before
+money moves. Duplicate and missing-field checks come next, along with an
+alert when a step fails and a proper team email address.</p>

@@ -1,0 +1,56 @@
+<h1 id="the-story">The story</h1>
+<p>A potential client writes to InsightBridge Africa: a friend
+recommended you, do you offer data analytics consulting? It is a simple
+question, and it could become business. But it sits in an inbox among
+everything else. Someone has to notice it, check the right information
+and write back. After hours, it waits.</p>
+<p>Multiply that by every enquiry. Replies slow down, staff answer the
+same questions repeatedly, and two people may answer differently.</p>
+<p><strong>The idea:</strong> every customer question gets a prompt,
+friendly answer based on what the company has actually written down.</p>
+<h1 id="the-solution">The solution</h1>
+<p>An assistant watches the inbox. It works out whether a message is a
+support question, looks up the company’s FAQ, and writes the reply.
+Other mail is left alone.</p>
+<p><img loading="lazy" src="img/customer-support/media/rId21.webp"
+style="width:5.83333in;height:1.10833in"
+alt="The journey of one question. Green steps use AI." /></p>
+<p>The journey of one question. Green steps use AI.</p>
+<h1 id="inside-n8n">Inside n8n</h1>
+<p>This is the workflow itself. The email enters on the left, is sorted,
+goes to the AI agent with its knowledge base, and leaves as a reply.</p>
+<p><img loading="lazy" src="img/customer-support/media/rId25.webp"
+style="width:5.83333in;height:2.17992in"
+alt="The customer support workflow in n8n" /></p>
+<p>The customer support workflow in n8n</p>
+<h1 id="what-the-assistant-knows">What the assistant knows</h1>
+<p>It answers from a 35-question FAQ stored in Pinecone, covering
+services, training, pricing, project delivery, data privacy and how to
+get started. InsightBridge Africa is a fictional company created for
+this demonstration.</p>
+<h1 id="follow-one-question">Follow one question</h1>
+<p><strong>The enquiry arrives.</strong></p>
+<p><img loading="lazy" src="img/customer-support/media/rId30.webp"
+style="width:4.5in;height:1.96458in"
+alt="Test enquiry (address blurred)" /></p>
+<p>Test enquiry (address blurred)</p>
+<p><strong>The answer goes back.</strong></p>
+<p><img loading="lazy" src="img/customer-support/media/rId33.webp"
+style="width:5.83333in;height:1.17321in"
+alt="Automated reply, drawing on the FAQ" /></p>
+<p>Automated reply, drawing on the FAQ</p>
+<p>The reply confirms the service and invites a conversation, turning a
+question into a possible lead.</p>
+<h1 id="the-apis-behind-the-scenes">The APIs behind the scenes</h1>
+<p>Gmail receives and sends, Google Gemini understands and writes, and
+Pinecone finds the relevant FAQ entries.</p>
+<h1 id="the-value">The value</h1>
+<p>For the customer, a quick answer at any hour. For the team, fewer
+repeated questions and more time for the conversations that need a
+person. For the business, a consistent voice and fewer enquiries left
+waiting. Response time and accuracy have not yet been measured.</p>
+<h1 id="what-it-needs-before-real-customers">What it needs before real
+customers</h1>
+<p>The workflow is switched off for now. It should first save drafts for
+approval, look only at incoming customer mail, hand over to a person
+when the FAQ has no answer, and never guess a price.</p>

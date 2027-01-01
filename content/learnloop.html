@@ -1,0 +1,111 @@
+<h1 id="the-story">The story</h1>
+<p>Every month LearnLoop welcomes new learners, and every month some
+quietly leave. There is rarely a complaint or a goodbye. A card payment
+fails, or someone logs in less and less, and then they are gone.</p>
+<p>LearnLoop is gaining subscribers, but leadership suspected failed
+payments, low engagement and unresolved support issues were driving
+cancellations.</p>
+<p><strong>The idea of this project:</strong> read the warning signs
+early enough to do something about them.</p>
+<h1 id="what-the-warning-signs-showed">What the warning signs
+showed</h1>
+<ul>
+<li><strong>31.2% of 2,600 customers are recorded as churned</strong>
+(812). 1,788 remain active, worth about <strong>₦20.8M in monthly
+recurring revenue</strong>.</li>
+<li><strong>Low engagement is the clearest warning sign.</strong> Among
+the least active quarter, 94% left; among the most active quarter, under
+1%.</li>
+<li><strong>Failed payments matter.</strong> Churn is 18% with no failed
+payment, 29% with one and 57% with two or more.</li>
+<li><strong>Support tickets and acquisition channel make little
+difference.</strong></li>
+<li><strong>280 active customers have two or more failed
+payments</strong>, representing ₦3.2M a month.</li>
+</ul>
+<h1 id="how-we-got-there">How we got there</h1>
+<h2 id="preparing-the-data">Preparing the data</h2>
+<p>Five tables were combined: customers, subscriptions, invoices,
+monthly usage and support tickets. We found 18 negative invoice amounts
+(not counted as revenue), 10 tickets closed in zero hours (left out of
+resolution times) and 710 monthly records showing more than 31 active
+days, which is impossible (left out of active-day averages).</p>
+<p>We also found <strong>dates later than 31 December 2025</strong>,
+including 343 cancellation dates and 5,884 invoices. This needs to be
+confirmed with whoever owns the data. The main results use each
+customer’s recorded status. If only cancellations dated up to the end of
+2025 are counted, churn is <strong>18.0%</strong> instead of 31.2%.</p>
+<h2 id="exploring-the-data">Exploring the data</h2>
+<p>Each customer was summarised into one line (payments, usage, tickets
+and tenure) and churn was compared across groups.</p>
+<h1 id="what-we-found">What we found</h1>
+<p><img loading="lazy" src="img/learnloop/media/rId25.webp"
+style="width:5.83333in;height:3.09663in" alt="Retention overview" /></p>
+<p>Retention overview</p>
+<p><strong>Plans:</strong> Basic churns most (34.6%), then Premium
+(29.6%) and Standard (28.6%). Standard earns the most monthly
+revenue.</p>
+<p><img loading="lazy" src="img/learnloop/media/rId28.webp"
+style="width:5.83333in;height:3.09663in" alt="Churn drivers" /></p>
+<p>Churn drivers</p>
+<p><strong>Engagement and payments</strong> show the large gaps.
+<strong>Channels</strong> range only from 29.6% (Paid Ads) to 33.3%
+(Referral). <strong>Support:</strong> customers with and without tickets
+churn at similar rates; very slow resolution (over 2 days) is slightly
+worse, at 34%.</p>
+<h1 id="what-should-happen-next">What should happen next</h1>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Who</th>
+<th>Success measure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Recover failed payments: automatic retries, reminders, easy card
+update, and personal outreach to the 280 at-risk customers</td>
+<td>Finance and Customer Success</td>
+<td>Failed invoice rate from 8.6% to below 6%; churn in the contacted
+group</td>
+</tr>
+<tr class="even">
+<td>2. Early engagement alerts: when weekly use drops, send learning
+prompts and offer help, especially in the first 90 days</td>
+<td>Product and Marketing</td>
+<td>Share of customers in the lowest usage band; 90-day retention</td>
+</tr>
+<tr class="odd">
+<td>3. Resolve support tickets within 48 hours, with priority for
+cancellation and billing issues</td>
+<td>Support</td>
+<td>Share resolved within 48 hours; churn among ticket holders</td>
+</tr>
+</tbody>
+</table>
+<p>For each, keep a random comparison group that does not receive the
+action, so the effect can be proven.</p>
+<h1 id="the-dashboard">The dashboard</h1>
+<p>The Power BI dashboard has two pages with a plan filter:
+<strong>Retention overview</strong> (headline figures, churn and
+recurring revenue by plan, paid and failed invoices) and <strong>Churn
+drivers</strong> (engagement, failed payments, channel and ticket
+issue). The list of 280 at-risk customers is provided as a separate
+file, <code>data_clean/at_risk.csv</code>.</p>
+<h1 id="why-this-matters">Why this matters</h1>
+<p>Instead of learning about churn after it happens, the team gets a
+short list of people to contact now: 280 active customers with repeated
+failed payments, worth about ₦3.2M a month. That is revenue at risk, not
+a promise of revenue saved.</p>
+<h1 id="cautions">Cautions</h1>
+<p>These are links, not proof of cause. People who have decided to leave
+may stop using the service first. Longer-standing customers have also
+had more chances to have a failed payment. Monthly recurring revenue is
+an estimate, not accounting revenue. The data is synthetic training
+data.</p>

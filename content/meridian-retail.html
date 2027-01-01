@@ -1,0 +1,241 @@
+<h1 id="the-story">The story</h1>
+<p>Meridian Retail is busy. Orders keep coming through its stores,
+website and marketplace, and the business brought in ₦3.06bn over two
+years. But Finance has a nagging question: how much of that money is
+slipping away, and where?</p>
+<p>Finance suspected that discounts, returns and product mix were
+eroding profit. Management needed a reliable view of sales, profit,
+customers and channels.</p>
+<p><strong>The idea of this project:</strong> trace every naira from
+selling price to profit, and find the leaks.</p>
+<p>It turns out some of the leaks are built into the price list.</p>
+<h1 id="what-the-numbers-revealed">What the numbers revealed</h1>
+<ul>
+<li>Over 2024 and 2025, completed sales after discounts were
+<strong>₦3.06bn</strong>, with <strong>₦1.37bn gross profit (44.7%
+margin)</strong>.</li>
+<li><strong>Sales are flat, not growing:</strong> ₦1.533bn in 2024 and
+₦1.531bn in 2025. The assumption of growth should be revisited.</li>
+<li><strong>Discounts cost ₦155.6M and did not make customers buy
+more.</strong> Every discount level averaged about 2.5 units per
+line.</li>
+<li><strong>24 of 100 products are priced below what they cost
+us</strong>, losing about <strong>₦258M</strong>. This is the largest
+profit leak found.</li>
+<li><strong>Beauty is the weak category:</strong> 20% margin against 39%
+to 50% elsewhere, driven by its loss-making products.</li>
+<li><strong>62% of buying customers (1,085 of 1,749) had not bought in
+the last 90 days</strong> of the data.</li>
+</ul>
+<h1 id="how-we-got-there">How we got there</h1>
+<h2 id="preparing-the-data">Preparing the data</h2>
+<p>Five tables (customers, products, orders, order lines and returns)
+were loaded into a database. We removed 25 order lines recorded twice,
+set aside 20 lines with a quantity of zero for checking, and labelled 15
+customers with no state as “Unknown”. We confirmed every order line
+links to a real order and product. Cancelled orders (462) were excluded
+so that only completed sales count.</p>
+<h2 id="exploring-the-data">Exploring the data</h2>
+<p>For each line we worked out sales before discount, discount, sales
+after discount, product cost and profit. We then summarised by month,
+category, product, discount level, channel, state, customer and return
+reason.</p>
+<h1 id="what-we-found">What we found</h1>
+<h2 id="products-sold-below-cost">Products sold below cost</h2>
+<p>24 products have a selling price lower than their unit cost, so every
+sale loses money even with no discount. They brought in ₦286M of sales
+and lost ₦258M. The other products earned a 58.6% margin, against 44.7%
+overall. The eight largest losses are below.</p>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Product</th>
+<th>Category</th>
+<th>Unit cost</th>
+<th>Selling price</th>
+<th>Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Product 59</td>
+<td>Home &amp; Living</td>
+<td>₦78,489</td>
+<td>₦17,364</td>
+<td>₦29.9M</td>
+</tr>
+<tr class="even">
+<td>Product 14</td>
+<td>Beauty</td>
+<td>₦71,989</td>
+<td>₦12,475</td>
+<td>₦25.7M</td>
+</tr>
+<tr class="odd">
+<td>Product 85</td>
+<td>Electronics</td>
+<td>₦61,882</td>
+<td>₦14,821</td>
+<td>₦22.2M</td>
+</tr>
+<tr class="even">
+<td>Product 73</td>
+<td>Electronics</td>
+<td>₦77,824</td>
+<td>₦36,851</td>
+<td>₦19.9M</td>
+</tr>
+<tr class="odd">
+<td>Product 45</td>
+<td>Groceries</td>
+<td>₦67,845</td>
+<td>₦27,186</td>
+<td>₦19.0M</td>
+</tr>
+<tr class="even">
+<td>Product 37</td>
+<td>Home &amp; Living</td>
+<td>₦73,192</td>
+<td>₦27,911</td>
+<td>₦18.8M</td>
+</tr>
+<tr class="odd">
+<td>Product 82</td>
+<td>Electronics</td>
+<td>₦49,473</td>
+<td>₦6,274</td>
+<td>₦18.6M</td>
+</tr>
+<tr class="even">
+<td>Product 28</td>
+<td>Beauty</td>
+<td>₦52,163</td>
+<td>₦20,600</td>
+<td>₦12.3M</td>
+</tr>
+</tbody>
+</table>
+<p><img loading="lazy" src="img/meridian-retail/media/rId25.webp"
+style="width:5.83333in;height:3.37224in" alt="Product and margin" /></p>
+<p>Product and margin</p>
+<h2 id="sales-channels-and-states">Sales, channels and states</h2>
+<p><img loading="lazy" src="img/meridian-retail/media/rId29.webp"
+style="width:5.83333in;height:3.37224in" alt="Executive overview" /></p>
+<p>Executive overview</p>
+<p><strong>Channels and states are similar.</strong> Store sells the
+most (₦1.27bn), then Website (₦1.01bn) and Marketplace (₦0.79bn), all at
+44% to 45% margin. No channel is a profit problem.</p>
+<p><strong>Discounts erode margin with no visible reward.</strong></p>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Discount</th>
+<th>None</th>
+<th>5%</th>
+<th>10%</th>
+<th>15%</th>
+<th>20%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Margin</td>
+<td>47.0%</td>
+<td>45.7%</td>
+<td>41.4%</td>
+<td>38.3%</td>
+<td>32.5%</td>
+</tr>
+</tbody>
+</table>
+<p><img loading="lazy" src="img/meridian-retail/media/rId32.webp"
+style="width:5.83333in;height:3.37224in"
+alt="Returns and discounts" /></p>
+<p>Returns and discounts</p>
+<p><strong>Product mix matters.</strong> Home &amp; Living (₦420M
+profit) and Electronics (₦372M) lead. Beauty sells ₦290M but keeps only
+₦58M. Seven Beauty products lose money; without them Beauty earns about
+53%.</p>
+<p><strong>Returns are steady.</strong> About 4.6% of orders are
+returned, similar across categories and channels. Damage is the top
+reason (89 orders), followed by change of mind and late delivery (76
+each) and wrong item (66).</p>
+<h1 id="what-should-happen-next">What should happen next</h1>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Why</th>
+<th>Success measure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Check the cost and price of the 24 loss-making products this
+week; reprice, renegotiate supply or stop selling them</td>
+<td>Each sale loses money</td>
+<td>No product sold below cost. Losses to date were ₦258M over two
+years</td>
+</tr>
+<tr class="even">
+<td>2. Cap routine discounts at 10%; require approval above that, and
+trial it in one channel first</td>
+<td>Deeper discounts showed no extra units</td>
+<td>Margin up with units per order unchanged. Upside up to about ₦13M a
+year if no sales are lost</td>
+</tr>
+<tr class="odd">
+<td>3. Review the remaining Beauty prices and supplier costs</td>
+<td>Margin is less than half the company average</td>
+<td>Beauty margin from 20% toward 30% or more</td>
+</tr>
+<tr class="even">
+<td>4. Cut damage, wrong-item and late returns through packaging,
+picking checks and delivery tracking</td>
+<td>These are within the company’s control and are most returns</td>
+<td>Return rate from 4.6% to below 3.5%</td>
+</tr>
+<tr class="odd">
+<td>5. Win back valuable inactive customers, starting with the highest
+lifetime spenders</td>
+<td>Many customers have gone quiet</td>
+<td>Reactivation rate against a group not contacted</td>
+</tr>
+</tbody>
+</table>
+<h1 id="the-dashboard">The dashboard</h1>
+<p>The Power BI dashboard has four pages: Executive overview, Product
+and margin, Customers, and Returns and discounts, with a year filter.
+Return reasons come from the SQL analysis and are not charted on it.</p>
+<h1 id="why-this-matters">Why this matters</h1>
+<p>A sales total can look comfortable while individual products lose
+money on every sale. This work gives managers a list they can act on:
+which 24 products to check first, where discounts give margin away, and
+which customers to win back.</p>
+<h1 id="cautions">Cautions</h1>
+<p>Recovering the ₦258M is not guaranteed: higher prices may reduce
+sales, and the cost records should be checked for errors first. The ₦13M
+estimate assumes customers would still buy at the lower discount, which
+the trial must confirm. The value of returned goods has not been
+deducted from sales because the data does not say which items or how
+much was refunded. The data is synthetic training data.</p>

@@ -1,0 +1,134 @@
+<h1 id="the-story">The story</h1>
+<p>Picture ShopNaija’s Monday meeting. Traffic looks healthy: thousands
+of people are visiting. Yet orders feel small, and everyone has a
+different explanation. Marketing suspects the wrong visitors. Product
+suspects the mobile experience. Nobody can prove it.</p>
+<p>ShopNaija attracts website traffic, but management could not see
+where visitors drop out before buying. Marketing wanted to know which
+channels bring valuable visitors. Product wanted to know whether mobile
+or certain categories cause friction.</p>
+<p><strong>The idea of this project:</strong> follow each visit from
+arrival to purchase, find exactly where people walk away, and turn
+opinions into tests.</p>
+<h1 id="what-the-journey-revealed">What the journey revealed</h1>
+<ul>
+<li>Only <strong>2.56 of every 100 visits end in a purchase</strong>
+(307 of 12,000 visits in 2025).</li>
+<li><strong>22 in 100</strong> visits add something to the cart. Of
+those, only <strong>about 12 in 100</strong> go on to buy.</li>
+<li><strong>Email is the strongest channel (3.9%)</strong> and
+<strong>Social the weakest (1.5%)</strong>, although Social brings the
+second-largest audience.</li>
+<li>Device, state, time on site and pages viewed <strong>do not</strong>
+meaningfully explain who buys.</li>
+</ul>
+<h1 id="how-we-got-there">How we got there</h1>
+<h2 id="preparing-the-data">Preparing the data</h2>
+<p>Three files were used: visits, actions taken during visits, and the
+product list. Before any counting, the records were checked and
+repaired. We removed 45 actions that had been recorded twice, merged 196
+actions that were labelled differently but meant the same thing, and
+tidied 144 channel names (for example ” social ” and “Social”). There
+were 96 visits with no device recorded, which we labelled “Unknown”, and
+72 with an impossible negative page count, which we kept but left out of
+page-view averages. Without these fixes, purchases, channels and
+browsing figures would have been split or distorted.</p>
+<h2 id="exploring-the-data">Exploring the data</h2>
+<p>We reduced the action log to one line per visit, showing whether that
+visitor viewed a product, added it to the cart and bought. We then
+compared these steps across channels, devices, states, product
+categories and browsing behaviour, always looking at how many visits sat
+behind each percentage.</p>
+<h1 id="what-we-found">What we found</h1>
+<p><img loading="lazy" src="img/shopnaija/media/rId25.webp"
+style="width:5.83333in;height:3.37224in" alt="The buying journey" /></p>
+<p>The buying journey</p>
+<p><strong>The journey leaks twice.</strong> The largest number of
+people leave between viewing and adding to cart (9,342 visits). The
+sharpest loss is at the end: 88.5% of carts are not bought.</p>
+<p><strong>Channel quality differs, and the difference is unlikely to be
+chance.</strong> Email 3.9%, Direct 2.9%, Referral 2.9%, Organic Search
+2.7%, Paid Search 2.2%, Social 1.5%. If Social matched the site average
+it would have produced roughly 25 more purchasing visits in the
+year.</p>
+<p><img loading="lazy" src="img/shopnaija/media/rId28.webp"
+style="width:5.83333in;height:3.37224in"
+alt="Channels, states and devices" /></p>
+<p>Channels, states and devices</p>
+<p><strong>No clear device or location problem.</strong> Mobile converts
+at least as well as desktop. State differences are small enough to be
+random, so they should not drive budget decisions.</p>
+<p><img loading="lazy" src="img/shopnaija/media/rId31.webp"
+style="width:5.5in;height:3.92857in"
+alt="Views and purchases by category" /></p>
+<p>Views and purchases by category</p>
+<p><strong>Categories.</strong> Groceries turns views into purchases
+most often (3.3%) and Electronics least (2.2%), on fairly small
+numbers.</p>
+<p><strong>Loyalty is very low.</strong> Only 6 of 221 identified buyers
+bought more than once. A further 80 purchases had no customer ID, so
+this may be understated.</p>
+<h1 id="what-should-happen-next-in-priority-order">What should happen
+next (in priority order)</h1>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>What to try</th>
+<th>Success measure</th>
+<th>Watch that it does not harm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Cart rescue</td>
+<td>Show delivery cost and time early, shorten checkout, send cart
+reminders</td>
+<td>Cart-to-purchase rate (now 11.5%)</td>
+<td>Average order value, refunds</td>
+</tr>
+<tr class="even">
+<td>2. Product page</td>
+<td>Clearer price, delivery promise, reviews and a fixed “Add to cart”
+button</td>
+<td>View-to-cart rate (now 22.2%)</td>
+<td>Bounce rate</td>
+</tr>
+<tr class="odd">
+<td>3. Social traffic</td>
+<td>Send social visitors to matching product pages; shift some spend to
+email sign-ups</td>
+<td>Social conversion (now 1.5%)</td>
+<td>Cost per purchase, traffic volume</td>
+</tr>
+</tbody>
+</table>
+<p>Run each as an A/B test (half of visitors see the change). The
+product page test needs about 5,300 visits per version to detect a rise
+from 22.2% to 24.5%, roughly 11 months at current traffic. Testing
+cart-to-purchase is slower still, so test bold changes rather than small
+wording tweaks.</p>
+<h1 id="the-dashboard">The dashboard</h1>
+<p>The Power BI dashboard has two pages with a device filter:
+<strong>Funnel</strong> (headline figures, buying journey, visits by
+channel, monthly trend) and <strong>Channels and segments</strong>
+(conversion by channel, state and device). Category, engagement and
+repeat-buyer findings come from the Python analysis and are not on the
+dashboard.</p>
+<h1 id="why-this-matters">Why this matters</h1>
+<p>Before, the team could only debate. Now it knows where to look first:
+the cart, then the product page, then Social traffic. Effort and budget
+can go to the leaks that are real, and away from a mobile problem the
+data does not show.</p>
+<h1 id="what-this-analysis-cannot-tell-us">What this analysis cannot
+tell us</h1>
+<p>There is no checkout-start record, so we cannot see exactly where
+cart abandoners stop. There are no order values or marketing costs, so
+we cannot yet say which channel is most profitable. The data is
+synthetic training data.</p>
